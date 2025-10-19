@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 The Grand Giveaway Challenge</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="hidden"> 
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Challenge Logo" class="logo">
+        </div>
+        <h1 class="main-heading">Giveaway Challenge Leaderboard</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card timer-card">
+            <h2>⏳ Challenge Ends In:</h2>
+            <div id="countdown-display" class="countdown-display">00:00:00</div>
+            <p id="timer-message" class="timer-message hidden">TIME OVER</p>
+            <div class="timer-controls">
+                <button id="start-timer-btn" class="btn primary-btn">Start Timer</button>
+                <button id="reset-timer-btn" class="btn secondary-btn" disabled>Reset</button>
+            </div>
+            <p class="instructions">Timer duration is set by the developer (3 minutes default).</p>
+        </section>
+        
+        <section class="card upload-card">
+            <h2>🖼️ Upload Submission Image</h2>
+            <p class="instructions">Optional: Upload proof of your high score or a creative entry image.</p>
+            <input type="file" id="image-upload-input" accept="image/*" class="input-file">
+            <div id="image-preview" class="image-preview hidden">
+                <img id="uploaded-image" src="#" alt="Uploaded Image Preview">
+            </div>
+            <button id="clear-upload-btn" class="btn secondary-btn" disabled>Clear Image</button>
+        </section>
+
+        <div class="submission-task-group">
+            
+            <section class="card submission-card">
+                <h2>✍️ Submit Your Score</h2>
+                <form id="submission-form" class="submission-form">
+                    <input type="text" id="name-input" class="input-field" placeholder="Your Name" required maxlength="20">
+                    <input type="number" id="score-input" class="input-field" placeholder="Points Scored (e.g., 1200)" required min="0">
+                    <button type="submit" class="btn primary-btn submit-btn">Submit Points</button>
+                </form>
+            </section>
+
+            <section class="card tasks-card">
+                <h2>✅ Mandatory Tasks</h2>
+                <ol class="task-list">
+                    <li>
+                        <a href="#" target="_blank">Watch the Promotional Video</a>
+                        <span class="task-status complete">Done</span>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">Follow us on Twitter/X</a>
+                        <span class="task-status pending">Pending</span>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">Join our Official Discord</a>
+                        <span class="task-status complete">Done</span>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">Share the Post on Instagram</a>
+                        <span class="task-status pending">Pending</span>
+                    </li>
+                </ol>
+                <p class="instructions">Complete all tasks to validate your submission!</p>
+            </section>
+        </div>
+
+
+        <section class="card leaderboard-card">
+            <h2>🏅 Top 5 Leaderboard</h2>
+            <div class="table-container">
+                <table id="leaderboard" class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        </tbody>
+                </table>
+                <p id="empty-message" class="empty-message">Be the first to submit a score!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/*
+ * ====================================================
+ * Global & Typography Styles
+ * ====================================================
+ */
+:root {
+    --color-primary: #5a189a; /* Deep Purple */
+    --color-secondary: #00b4d8; /* Bright Blue */
+    --color-text-light: #e0fbfc;
+    --color-card-bg: rgba(255, 255, 255, 0.15); /* Semi-transparent white */
+    --shadow-primary: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+    --shadow-inset: inset 0 0 10px rgba(255, 255, 255, 0.3);
+    --blur-amount: 15px; /* Increased blur for stronger effect */
+    --border-color: rgba(255, 255, 255, 0.5); /* Clearer white border */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Gradient Background (Blue -> Purple) */
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    color: var(--color-text-light);
+    transition: opacity 1s, transform 1s;
+}
+
+/* Page Load Animation Setup */
+.body.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+.body:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/*
+ * ====================================================
+ * Header and Main Heading
+ * ====================================================
+ */
+.header {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--shadow-primary);
+}
+
+.main-heading {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    margin: 10px 0 30px 0;
+    color: #fff;
+    animation: glowing-text 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowing-text {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px var(--color-secondary); }
+    to { text-shadow: 0 0 15px #fff, 0 0 30px var(--color-primary); }
+}
+
+/*
+ * ====================================================
+ * Card & Glass-morphism Styles
+ * ====================================================
+ */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+    max-width: 1300px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: var(--color-card-bg);
+    /* CRITICAL FIX: Ensure backdrop-filter works on all modern browsers */
+    -webkit-backdrop-filter: blur(var(--blur-amount)); /* For Safari */
+    backdrop-filter: blur(var(--blur-amount)); /* Standard property */
+    
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-primary);
+    padding: 30px;
+    flex-grow: 1;
+    min-width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: slide-up 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+}
+
+/* Layout Definitions */
+.submission-task-group {
+    display: flex;
+    gap: 25px;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+/* Staggered Animation Delays */
+@keyframes slide-up {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.timer-card { animation-delay: 0.2s; }
+.upload-card { animation-delay: 0.3s; }
+.submission-card { animation-delay: 0.5s; }
+.tasks-card { animation-delay: 0.6s; }
+.leaderboard-card { animation-delay: 0.8s; }
+
+/*
+ * ====================================================
+ * Input Fields and Buttons
+ * ====================================================
+ */
+.input-field {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-inset);
+    transition: all 0.3s ease;
+}
+.input-field:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-secondary);
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 5px;
+    flex-grow: 1;
+}
+
+.primary-btn {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+.secondary-btn {
+    background: var(--color-secondary);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/*
+ * ====================================================
+ * Countdown Timer Styles
+ * ====================================================
+ */
+.countdown-display {
+    font-size: 3.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-inset);
+}
+.countdown-flash {
+    animation: flash 0.3s infinite alternate;
+    color: #ff3333;
+}
+@keyframes flash {
+    from { opacity: 1; text-shadow: 0 0 15px #ff3333; }
+    to { opacity: 0.5; text-shadow: none; }
+}
+
+/*
+ * ====================================================
+ * Image Upload & Task Styles
+ * ====================================================
+ */
+.input-file {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-primary);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    width: 100%;
+    cursor: pointer;
+}
+.image-preview {
+    max-height: 250px;
+    width: 100%;
+    border: 3px dashed var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.instructions {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.task-list { list-style: none; padding: 0; margin-bottom: 20px; }
+.task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.task-list li a { color: var(--color-text-light); text-decoration: none; font-weight: 600; }
+.task-status { padding: 3px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.task-status.complete { background: rgba(0, 255, 0, 0.2); color: #4CAF50; }
+.task-status.pending { background: rgba(255, 165, 0, 0.2); color: #FFC107; }
+
+/*
+ * ====================================================
+ * Leaderboard Table Styles
+ * ====================================================
+ */
+/* (Leaderboard table styles, including top 3 highlighting, remain the same) */
+.table-container { width: 100%; overflow-x: auto; }
+.leaderboard-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; text-align: left; }
+.leaderboard-table th, .leaderboard-table td { padding: 15px; text-align: center; }
+.leaderboard-table th { font-weight: 600; background: rgba(255, 255, 255, 0.2); }
+.leaderboard-table tbody tr:nth-child(1) { background: rgba(255, 215, 0, 0.4); color: #FFD700; font-weight: 700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); } 
+
+/*
+ * ====================================================
+ * Responsive Design (CSS Grid)
+ * ====================================================
+ */
+@media (min-width: 1024px) {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 equal columns */
+        grid-template-rows: auto auto; 
+        gap: 25px;
+    }
+    .timer-card { grid-column: 1 / 2; grid-row: 1 / 2; }
+    .upload-card { grid-column: 2 / 3; grid-row: 1 / 2; }
+    .submission-task-group {
+        grid-column: 3 / 5; /* Spans Columns 3 and 4 */
+        grid-row: 1 / 2;
+        flex-direction: row; 
+    }
+    .submission-card, .tasks-card { flex-basis: 50%; }
+    .leaderboard-card {
+        grid-column: 1 / 5; /* Full width across all 4 columns */
+        grid-row: 2 / 3;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Tablet Layout: 2 wide columns */
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+    .submission-task-group {
+        grid-column: 1 / 3; /* Spans both columns */
+        flex-direction: row;
+    }
+    .leaderboard-card {
+        grid-column: 1 / 3; /* Spans both columns */
+    }
+    .submission-card, .tasks-card { flex-basis: 50%; }
+}
